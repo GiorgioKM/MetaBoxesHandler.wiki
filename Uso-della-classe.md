@@ -60,7 +60,7 @@ $mbh->add('Generali', array(
 		// Facoltativo (default: false). True: salverà il postmeta in un record separato dagli altri
 		'save-unique' => bool,
 		
-		// Facoltativo (default: false). True: rimuoverà tutti i tag HTML dal contenuto del campo
+		// Facoltativo (default: false). True: manterrà tutti i tag HTML nel contenuto del campo
 		'allow-html' => bool,
 		
 		// Obbligatorio se il tipo di campo è custom-html. Funzione anonima da eseguire.
