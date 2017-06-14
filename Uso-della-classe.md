@@ -1,36 +1,68 @@
-#### Da istanziare prima di tutto
+# Menu di navigazione
+:arrow_right: [Istanziare la classe](#istanziare-la-classe)
+
+:arrow_right: [Impostare il nome del Custom Post Type](#impostare-il-custom-post-type)
+
+:arrow_right: [Trasformazioni sul Titolo del Post](#trasformazioni-sul-titolo-del-post)
+
+:arrow_right: [Rimuovere codice HTML dal Titolo del Post](#rimuovere-codice-html-dal-titolo-del-post)
+
+:arrow_right: [Supporto per l'immagine in evidenza](#supporto-per-limmagine-in-evidenza)
+
+:arrow_right: [Aggiungere il supporto per l'immagine in evidenza](#facoltativo-aggiunge-il-supporto-per-limmagine-in-evidenza-nativa-di-wordpress)
+
+***
+
+## Istanziare la classe
+Una volta inclusa la classe nel progetto, occorre come prima cosa istanziarla con il seguente codice. Se si vuole utilizzarla globalmente è anche possibile impostare la variabile direttamente come globale.
 
 `$mbh = new MetaBoxesHandler;`
 
-#### Impostare prima il nome del custom post type
+o
+
+`$GLOBALS['mbh'] = new MetaBoxesHandler;`
+
+## Impostare il custom post type
+La classe per lavorare bene ha bisogno di essere agganciata ad un custom post type già registrato. Quindi è necessario prima registrarlo e successivamente richiamare il metodo 'setPostType()'. E' già previsto il supporto per il salvataggio dei dati, quindi non occorre richiamare la funzione 'add_action('save_post')' di wordpress.
 
 `$mbh->setPostType('catalogue');`
 
-#### [Facoltativo] Per trasformare il Titolo del post
+## Trasformazioni sul Titolo del post
+Permette di convertire il testo del titolo del post in maiuscolo, minuscolo, ecc. L'uso di questo metodo è facoltativo. Se non viene utilizzato, non verrà applicata nessuna trasformazione.
 
-#### Tipo:
+#### I tipi validi da utilizzare sono:
 * **capitalize**: converte in maiuscolo il primo carattere di ogni parola
 * **uppercase**: converte tutto in maiuscolo
 * **lowercase**: converte tutto in minuscolo
 * **onlyfirst**: converte solo il primo carattere in maiuscolo
 
+#### Esempio 1:
 `$mbh->transformTextPostTitleAs('uppercase');`
 
-#### [Facoltativo] Rimuove il codice HTML dal Titolo del Post
+#### Esempio 2:
+`$mbh->transformTextPostTitleAs('lowercase');`
+
+## Rimuovere codice HTML dal Titolo del Post
+Se ti occorre rimuovere tutto il codice HTML inserito nel titolo del post, puoi richiamare questo metodo.
 
 `$mbh->removeHTMLInPostTitle();`
 
-#### [Facoltativo] Aggiunge il supporto per l'immagine in evidenza (nativa di Wordpress)
+## Supporto per l'immagine in evidenza
+Dalla v0.15 è possibile sfruttare la classe per aggiungere il supporto all'immagine in evidenza ([Wordpress Codex: Immagini in evidenza](https://codex.wordpress.org/it:Immagini_in_evidenza)), senza necessità di aggiungerlo manualmente al _functions.php_ di wordpress.
+
+#### Il metodo 'setFeatureSupport($array, $string)' accetta 2 parametri.
+* **$array**: Facoltativo. E' formato da una lista di parametri, dove la chiave corrisponde all'etichetta da modificare
+
 
 ```
-$mbh->addFeatureSupport(array(
+$mbh->setFeatureSupport(array(
 	'featured_image' => 'Immagine',
 	'set_featured_image' => 'Imposta Immagine',
 	'remove_featured_image' => 'Rimuovi Immagine',
 	'use_featured_image' => 'Usa Immagine',
 ), '<p>Descrizione immagine in evidenza.</p>');
 ```
-#### Per aggiungere un metabox, occorre usare il metodo "add()". Il primo parametro è il nome da visualizzare nel Metabox, il secondo è un array contenente una lista di opzioni e relativi parametri.
+### Per aggiungere un metabox, occorre usare il metodo "add()". Il primo parametro è il nome da visualizzare nel Metabox, il secondo è un array contenente una lista di opzioni e relativi parametri.
 #### E' possibile richiamarlo più volte. Ad ogni richiamo verrà creato un metabox con tutti i campi del form.
 
 ```
@@ -197,7 +229,7 @@ $mbh->add('Altre info', array(
 	),
 ));
 ```
-#### Solo lato frontend: ritorna un array con tutti i postmeta e i loro valori salvati precedentemente.
+### Solo lato frontend: ritorna un array con tutti i postmeta e i loro valori salvati precedentemente.
 
 ```
 $allFields = $mbh->returnAllMeta();
