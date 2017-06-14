@@ -19,11 +19,15 @@
 
 Una volta inclusa la classe nel progetto, occorre come prima cosa istanziarla con il seguente codice:
 
-`$mbh = new MetaBoxesHandler;`
+```php
+$mbh = new MetaBoxesHandler;
+```
 
 Se si vuole utilizzarla globalmente è anche possibile impostare la variabile direttamente come globale:
 
-`$GLOBALS['mbh'] = new MetaBoxesHandler;`
+```php
+$GLOBALS['mbh'] = new MetaBoxesHandler;
+```
 
 ## Impostare il custom post type
 
@@ -31,7 +35,9 @@ Se si vuole utilizzarla globalmente è anche possibile impostare la variabile di
 
 La classe per lavorare bene ha bisogno di essere collegata ad un custom post type già registrato. Quindi è necessario prima registrarlo e successivamente richiamare il metodo `setPostType($postType)`.
 
-`$mbh->setPostType('catalogue');`
+```php
+$mbh->setPostType('catalogue');
+```
 
 ## Trasformazioni sul Titolo del post
 
@@ -44,16 +50,22 @@ Permette di convertire il testo del titolo del post in maiuscolo, minuscolo, ecc
 * **onlyfirst**: converte solo il primo carattere in maiuscolo
 
 #### Esempio 1:
-`$mbh->transformTextPostTitleAs('uppercase');`
+```php
+$mbh->transformTextPostTitleAs('uppercase');
+```
 
 #### Esempio 2:
-`$mbh->transformTextPostTitleAs('lowercase');`
+```php
+$mbh->transformTextPostTitleAs('lowercase');
+```
 
 ## Rimuovere codice HTML dal Titolo del Post
 
 Per rimuovere tutto il codice HTML inserito nel Titolo del Post, è sufficiente richiamare questo metodo:
 
-`$mbh->removeHTMLInPostTitle();`
+```php
+$mbh->removeHTMLInPostTitle();
+```
 
 ## Supporto per l'immagine in evidenza
 
@@ -63,7 +75,7 @@ Dalla v0.15 è possibile aggiungere il supporto per l'immagine in evidenza ([Wor
 * **$arrLabels**: Facoltativo. Array. E' formato da una lista di parametri, dove la chiave corrisponde all'etichetta da modificare e il valore è il testo da visualizzare
 * **$description**: Facoltativo. String. E' la descrizione da visualizzare nel box dell'immagine in evidenza
 
-```
+```php
 $mbh->setFeatureSupport(
 	array(
 		'featured_image' => 'Immagine',
@@ -87,7 +99,7 @@ Per aggiungere un metabox, si usa il metodo `add($metaBoxName, $fields)`. Questo
 
 > :bulb: _E' possibile richiamare questo metodo più volte. Ad ogni chiamata verrà creato un metabox con tutti i campi del form._
 
-```
+```php
 $mbh->add('Generali', array(
 	array(
 		// Obbligatorio. Nome del postmeta per il salvataggio su DB. Utilizzarlo come array quando si configura l'opzione come campo html personalizzato
@@ -258,7 +270,7 @@ Se si vogliono ottenere tutti i postmeta salvati, si può utilizzare il metodo `
 
 Se il tipo del post corrente è uguale al _Custom Post Type_ impostato con il metodo `setPostType()`, verrà mostrato il seguente tipo di array:
 
-```
+```php
 Array
 (
     [postmeta_1] => Array
@@ -284,7 +296,7 @@ Array
 
 Altrimenti se la variabile globale `$post` è nulla o è diversa dal _Custom Post type_ impostato con il metodo `setPostType()` oppure viene impostata a _true_ la variabile `$includeAllPosts`, verranno mostrati tutti i post associati al _Custom Post type_:
 
-```
+```php
 Array
 (
     [<post_id>] => Array
