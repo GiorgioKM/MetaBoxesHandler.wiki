@@ -9,11 +9,14 @@
 
 :arrow_right: [Supporto per l'immagine in evidenza](#supporto-per-limmagine-in-evidenza)
 
-:arrow_right: [Aggiungere il supporto per l'immagine in evidenza](#facoltativo-aggiunge-il-supporto-per-limmagine-in-evidenza-nativa-di-wordpress)
+:arrow_right: [Aggiungere un Metabox](#aggiungere-un-metabox)
+
+:arrow_right: [Ottenere tutti i postmeta](#ottenere-tutti-i-postmeta)
 
 ***
 
 ## Istanziare la classe
+
 Una volta inclusa la classe nel progetto, occorre come prima cosa istanziarla con il seguente codice. Se si vuole utilizzarla globalmente è anche possibile impostare la variabile direttamente come globale.
 
 `$mbh = new MetaBoxesHandler;`
@@ -23,11 +26,13 @@ o
 `$GLOBALS['mbh'] = new MetaBoxesHandler;`
 
 ## Impostare il custom post type
+
 La classe per lavorare bene ha bisogno di essere agganciata ad un custom post type già registrato. Quindi è necessario prima registrarlo e successivamente richiamare il metodo 'setPostType()'. E' già previsto il supporto per il salvataggio dei dati, quindi non occorre richiamare la funzione 'add_action('save_post')' di wordpress.
 
 `$mbh->setPostType('catalogue');`
 
 ## Trasformazioni sul Titolo del post
+
 Permette di convertire il testo del titolo del post in maiuscolo, minuscolo, ecc. L'uso di questo metodo è facoltativo. Se non viene utilizzato, non verrà applicata nessuna trasformazione.
 
 #### I tipi validi da utilizzare sono:
@@ -48,22 +53,34 @@ Se ti occorre rimuovere tutto il codice HTML inserito nel titolo del post, puoi 
 `$mbh->removeHTMLInPostTitle();`
 
 ## Supporto per l'immagine in evidenza
-Dalla v0.15 è possibile sfruttare la classe per aggiungere il supporto all'immagine in evidenza ([Wordpress Codex: Immagini in evidenza](https://codex.wordpress.org/it:Immagini_in_evidenza)), senza necessità di aggiungerlo manualmente al _functions.php_ di wordpress.
+
+Dalla v0.15 è possibile aggiungere il supporto per l'immagine in evidenza ([Wordpress Codex: Immagini in evidenza](https://codex.wordpress.org/it:Immagini_in_evidenza)), senza necessità di modificare manualmente il file _functions.php_ di wordpress.
 
 #### Il metodo 'setFeatureSupport($array, $string)' accetta 2 parametri.
-* **$array**: Facoltativo. E' formato da una lista di parametri, dove la chiave corrisponde all'etichetta da modificare
-
+* **$array**: Facoltativo. E' formato da una lista di parametri, dove la chiave corrisponde all'etichetta da modificare e il valore è il testo da visualizzare
+* **$string**: Facoltativo. E' la descrizione da visualizzare nel box dell'immagine in evidenza
 
 ```
-$mbh->setFeatureSupport(array(
-	'featured_image' => 'Immagine',
-	'set_featured_image' => 'Imposta Immagine',
-	'remove_featured_image' => 'Rimuovi Immagine',
-	'use_featured_image' => 'Usa Immagine',
-), '<p>Descrizione immagine in evidenza.</p>');
+$mbh->setFeatureSupport(
+	array(
+		'featured_image' => 'Immagine',
+		'set_featured_image' => 'Imposta Immagine',
+		'remove_featured_image' => 'Rimuovi Immagine',
+		'use_featured_image' => 'Usa Immagine',
+	),
+	'<p>Descrizione immagine in evidenza.</p>'
+);
 ```
-### Per aggiungere un metabox, occorre usare il metodo "add()". Il primo parametro è il nome da visualizzare nel Metabox, il secondo è un array contenente una lista di opzioni e relativi parametri.
-#### E' possibile richiamarlo più volte. Ad ogni richiamo verrà creato un metabox con tutti i campi del form.
+
+## Aggiungere un Metabox
+
+Per aggiungere un metabox, occorre usare il metodo "add($string, $associative_array)".
+
+#### Il metodo 'add($string, $associative_array)' accetta 2 parametri.
+* **$string**: Obbligatorio. E' l'etichetta che apparirà lato backend nella maschera del Metabox
+* **$associative_array**: Obbligatorio. Contiene una lista di opzioni e relativi parametri che occorrono per creare i postmeta
+
+:bulb: _E' possibile richiamarlo più volte. Ad ogni richiamo verrà creato un metabox con tutti i campi del form._
 
 ```
 $mbh->add('Generali', array(
@@ -229,12 +246,83 @@ $mbh->add('Altre info', array(
 	),
 ));
 ```
-### Solo lato frontend: ritorna un array con tutti i postmeta e i loro valori salvati precedentemente.
+
+## Ottenere tutti i postmeta
+
+Ritorna un array associativo con tutti i postmeta e i loro valori salvati precedentemente. Il metodo da utilizzare è 'returnAllMeta($includeAllPosts = false)'.
+
+Se viene richiamato all'interno di un Post singolo ([Wordpress Codex: single post](https://developer.wordpress.org/reference/functions/is_single/)), verrà mostrato il seguente tipo di array:
 
 ```
-$allFields = $mbh->returnAllMeta();
+Array
+(
+    [postmeta_1] => Array
+        (
+            [label] => Postmeta 1
+            [content] => Testo postmeta 1
+        )
 
-// Dalla 0.19.1 è stato aggiunto un parametro di tipo booleano.
-// Se impostato a true, forzerà il metodo a ritornare con tutti i post
-$allFields = $mbh->returnAllMeta(true);
+    [postmeta_2] => Array
+        (
+            [label] => Postmeta 2
+            [content] => Testo postmeta 2
+        )
+
+    [postmeta_3] => Array
+        (
+            [label] => Postmeta 3
+            [content] => Testo postmeta 3
+        )
+    
+)
+```
+
+Altrimenti se la variabile globale '$post' è nulla o è diversa dal _Custom Post type_ impostato con il metodo 'setPostType()' oppure viene impostato a _true_ la variabile '$includeAllPosts', verranno mostrati tutti i post associati al _Custom Post type_:
+
+```
+Array
+(
+    [<post_id>] => Array
+        (
+            [postmeta_1] => Array
+                (
+                    [label] => Postmeta 1
+                    [content] => Testo postmeta 1
+                )
+            
+            [postmeta_2] => Array
+                (
+                    [label] => Postmeta 2
+                    [content] => Testo postmeta 2
+                )
+            
+            [postmeta_3] => Array
+                (
+                    [label] => Postmeta 3
+                    [content] => Testo postmeta 3
+                )
+        )
+    
+    [<post_id>] => Array
+        (
+            [postmeta_1] => Array
+                (
+                    [label] => Postmeta 1
+                    [content] => Testo postmeta 1
+                )
+            
+            [postmeta_2] => Array
+                (
+                    [label] => Postmeta 2
+                    [content] => Testo postmeta 2
+                )
+            
+            [postmeta_3] => Array
+                (
+                    [label] => Postmeta 3
+                    [content] => Testo postmeta 3
+                )
+        )
+    
+)
 ```
