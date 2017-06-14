@@ -4,4 +4,4 @@
 
 #### Sommario
 
-:arrow_right: [[Iniziare ad usare la classe|Uso-della-classe]]
+:arrow_right: [[Iniziare ad usare la classe|Iniziare-ad-usare-la-classe]]
