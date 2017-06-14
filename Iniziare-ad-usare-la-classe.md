@@ -270,7 +270,7 @@ Se si vogliono ottenere tutti i postmeta salvati (lato frontend), si può utiliz
 
 #### Esempio 1
 ```php
-print_r(returnAllMeta());
+print_r($mbh->returnAllMeta());
 ```
 
 Se viene stampato nella pagina in cui il tipo del post corrente è uguale al _Custom Post Type_ impostato con il metodo `setPostType()`, verrà mostrato il seguente risultato:
@@ -300,7 +300,7 @@ Array
 
 #### Esempio 2
 ```php
-print_r(returnAllMeta(true));
+print_r($mbh->returnAllMeta(true));
 ```
 
 Altrimenti se la variabile globale `$post` è nulla o è diversa dal _Custom Post type_ impostato con il metodo `setPostType()` oppure viene impostata a _true_ la variabile `$includeAllPosts`, verranno mostrati tutti i post associati al _Custom Post type_:
