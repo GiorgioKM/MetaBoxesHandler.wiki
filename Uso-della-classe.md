@@ -194,7 +194,9 @@ $mbh->addMetaBox('Altre info', array(
 #### Solo lato frontend: ritorna un array con tutti i postmeta e i loro valori salvati precedentemente.
 
 ```
+$allFields = $mbh->returnAllMeta();
+
 // Dalla 0.19.1 è stato aggiunto un parametro di tipo booleano.
 // Se impostato a true, forzerà il metodo a ritornare con tutti i post
-$allFields = $mbh->returnAllMeta();
+$allFields = $mbh->returnAllMeta(true);
 ```
