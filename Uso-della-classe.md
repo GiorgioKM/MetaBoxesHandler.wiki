@@ -1,4 +1,4 @@
-# Menu di navigazione
+#### Sommario
 :arrow_right: [Istanziare la classe](#istanziare-la-classe)
 
 :arrow_right: [Impostare il nome del Custom Post Type](#impostare-il-custom-post-type)
@@ -277,7 +277,7 @@ Array
 )
 ```
 
-Altrimenti se la variabile globale '$post' è nulla o è diversa dal _Custom Post type_ impostato con il metodo 'setPostType()' oppure viene impostato a _true_ la variabile '$includeAllPosts', verranno mostrati tutti i post associati al _Custom Post type_:
+Altrimenti se la variabile globale '$post' è nulla o è diversa dal _Custom Post type_ impostato con il metodo 'setPostType()' oppure viene impostata a _true_ la variabile '$includeAllPosts', verranno mostrati tutti i post associati al _Custom Post type_:
 
 ```
 Array
