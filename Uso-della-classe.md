@@ -1,24 +1,20 @@
-> Da istanziare prima di tutto
+#### Da istanziare prima di tutto
 
 `$mbh = new MetaBoxesHandler;`
 
-&nbsp;
-> Impostare prima il nome del custom post type
+#### Impostare prima il nome del custom post type
 
 `$mbh->setPostType('catalogue');`
 
-&nbsp;
-> [Facoltativo] Per trasformare il Titolo del post in maiuscolo, minuscolo o con solo le iniziali maiuscole:
+#### [Facoltativo] Per trasformare il Titolo del post in maiuscolo, minuscolo o con solo le iniziali maiuscole:
 
 `$mbh->transformTextPostTitleAs('uppercase');`
 
-&nbsp;
-> [Facoltativo] Rimuove il codice HTML dal Titolo del Post:
+#### [Facoltativo] Rimuove il codice HTML dal Titolo del Post:
 
 `$mbh->removeHTMLInPostTitle();`
 
-&nbsp;
-> [Facoltativo] Aggiunge il supporto per l'immagine in evidenza (nativa di Wordpress)
+#### [Facoltativo] Aggiunge il supporto per l'immagine in evidenza (nativa di Wordpress)
 
 ```
 $mbh->addFeatureSupport(array(
@@ -28,10 +24,8 @@ $mbh->addFeatureSupport(array(
 	'use_featured_image' => 'Usa Immagine',
 ), '<p>Descrizione immagine in evidenza.</p>');
 ```
-
-&nbsp;
-> Per aggiungere un metabox, occorre passargli al metodo "add()" un array contenente una lista di opzioni e relativi parametri.
-> E' possibile richiamarlo più volte. Ad ogni richiamo verrà creato un metabox con tutti i campi del form.
+#### Per aggiungere un metabox, occorre usare il metodo "add()". Il primo parametro è il nome da visualizzare nel Metabox, il secondo è un array contenente una lista di opzioni e relativi parametri.
+#### E' possibile richiamarlo più volte. Ad ogni richiamo verrà creato un metabox con tutti i campi del form.
 
 ```
 $mbh->add('Generali', array(
@@ -42,7 +36,7 @@ $mbh->add('Generali', array(
 		// Obbligatorio. Nome dell'etichetta del campo
 		'label' => string,
 		
-		// Obbligatorio (solo backend). Il tipo di campo da rendirizzare. Un valore tra (input|textarea|media-upload|wp-upload-image|select|custom-html)
+		// Obbligatorio (solo backend). Il tipo di campo da rendirizzare. Un valore tra (input|textarea|media-upload|wp-upload-image|select|custom-html|checkbox)
 		'type' => string,
 		
 		// Facoltativo (solo backend). Una serie di attributi HTML da aggiungere al campo ("chiave => valore")
@@ -65,6 +59,9 @@ $mbh->add('Generali', array(
 		
 		// Obbligatorio se il tipo di campo è custom-html. Funzione anonima da eseguire.
 		'custom-html' => closure,
+		
+		// Obbligatorio se il tipo di campo è checkbox. Vedere di seguito per esempio.
+		'list-checkbox' => array,
 	),
 
 	// Alcuni esempi:
@@ -148,7 +145,7 @@ $mbh->add('Generali', array(
 		),
 	),
 	
-	// Dalla v0.18 è possibile inserire un campo con codice html personalizzato
+	// Dalla v0.18 è possibile inserire un campo con codice html personalizzato.
 	array(
 		'name' => array(
 			'hd_notes',
@@ -163,8 +160,23 @@ $mbh->add('Generali', array(
 			';
 		},
 	),
+	
+	// Dalla v0.19 è possibile inserire una lista di campi checkbox.
+	array(
+		'name' => array(
+			'set_in_home_yes', // Nome del postmeta, che deve essere uguale alla chiave dell'array 'list-checkbox'
+			'set_in_home_no',
+		),
+		'label' => 'Show in homepage',
+		'type' => 'checkbox',
+		'list-checkbox' => array(
+			'set_in_home_yes' => array('Yes' => '1'), // Il valore di 'list-checkbox' è formato da un array chiave => valore. Il primo è l'etichetta e il secondo è il valore da salvare.
+			'set_in_home_no' => array('No' => '0'),
+		),
+	),
 ));
 
+// Questo creerà un altro Metabox sotto quello istanziato di sopra.
 $mbh->addMetaBox('Altre info', array(
 	// Alcuni esempi:
 	array(
@@ -179,8 +191,6 @@ $mbh->addMetaBox('Altre info', array(
 	),
 ));
 ```
-
-&nbsp;
-> Solo lato frontend: ritorna un array con tutti i postmeta e i loro valori salvati precedentemente.
+#### Solo lato frontend: ritorna un array con tutti i postmeta e i loro valori salvati precedentemente.
 
 `$allFields = $mbh->returnAllMeta();`
