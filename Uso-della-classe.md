@@ -6,11 +6,17 @@
 
 `$mbh->setPostType('catalogue');`
 
-#### [Facoltativo] Per trasformare il Titolo del post in maiuscolo, minuscolo o con solo le iniziali maiuscole:
+#### [Facoltativo] Per trasformare il Titolo del post
+
+#### Tipo:
+* **capitalize**: converte in maiuscolo il primo carattere di ogni parola
+* **uppercase**: converte tutto in maiuscolo
+* **lowercase**: converte tutto in minuscolo
+* **onlyfirst**: converte solo il primo carattere in maiuscolo
 
 `$mbh->transformTextPostTitleAs('uppercase');`
 
-#### [Facoltativo] Rimuove il codice HTML dal Titolo del Post:
+#### [Facoltativo] Rimuove il codice HTML dal Titolo del Post
 
 `$mbh->removeHTMLInPostTitle();`
 
