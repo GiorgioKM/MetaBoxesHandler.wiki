@@ -17,11 +17,11 @@
 
 ## Istanziare la classe
 
-Una volta inclusa la classe nel progetto, occorre come prima cosa istanziarla con il seguente codice. Se si vuole utilizzarla globalmente è anche possibile impostare la variabile direttamente come globale.
+Una volta inclusa la classe nel progetto, occorre come prima cosa istanziarla con il seguente codice:
 
 `$mbh = new MetaBoxesHandler;`
 
-o
+Se si vuole utilizzarla globalmente è anche possibile impostare la variabile direttamente come globale:
 
 `$GLOBALS['mbh'] = new MetaBoxesHandler;`
 
@@ -29,7 +29,7 @@ o
 
 > :exclamation: _E' già previsto il supporto per il salvataggio dei dati. Non serve richiamare la funzione `add_action('save_post')` di wordpress._
 
-La classe per lavorare bene ha bisogno di essere agganciata ad un custom post type già registrato. Quindi è necessario prima registrarlo e successivamente richiamare il metodo `setPostType($postType)`.
+La classe per lavorare bene ha bisogno di essere collegata ad un custom post type già registrato. Quindi è necessario prima registrarlo e successivamente richiamare il metodo `setPostType($postType)`.
 
 `$mbh->setPostType('catalogue');`
 
@@ -50,17 +50,18 @@ Permette di convertire il testo del titolo del post in maiuscolo, minuscolo, ecc
 `$mbh->transformTextPostTitleAs('lowercase');`
 
 ## Rimuovere codice HTML dal Titolo del Post
-Se ti occorre rimuovere tutto il codice HTML inserito nel titolo del post, puoi richiamare questo metodo.
+
+Per rimuovere tutto il codice HTML inserito nel Titolo del Post, è sufficiente richiamare questo metodo:
 
 `$mbh->removeHTMLInPostTitle();`
 
 ## Supporto per l'immagine in evidenza
 
-Dalla v0.15 è possibile aggiungere il supporto per l'immagine in evidenza ([Wordpress Codex: Immagini in evidenza](https://codex.wordpress.org/it:Immagini_in_evidenza)), senza necessità di modificare manualmente il file _functions.php_ di wordpress.
+Dalla v0.15 è possibile aggiungere il supporto per l'immagine in evidenza ([Wordpress Codex: Immagini in evidenza](https://codex.wordpress.org/it:Immagini_in_evidenza)), senza che si apportino modifiche al file _functions.php_ di wordpress.
 
-#### Il metodo `setFeatureSupport($array, $string)` accetta 2 parametri.
-* **$array**: Facoltativo. E' formato da una lista di parametri, dove la chiave corrisponde all'etichetta da modificare e il valore è il testo da visualizzare
-* **$string**: Facoltativo. E' la descrizione da visualizzare nel box dell'immagine in evidenza
+#### Il metodo `setFeatureSupport($arrLabels = array(), $description = false)` accetta 2 parametri.
+* **$arrLabels**: Facoltativo. Array. E' formato da una lista di parametri, dove la chiave corrisponde all'etichetta da modificare e il valore è il testo da visualizzare
+* **$description**: Facoltativo. String. E' la descrizione da visualizzare nel box dell'immagine in evidenza
 
 ```
 $mbh->setFeatureSupport(
@@ -78,13 +79,13 @@ $mbh->setFeatureSupport(
 
 > :exclamation: _Non serve richiamare la funzione `add_action('add_meta_boxes')` di wordpress._
 
-Per aggiungere un metabox, occorre usare il metodo `add($string, $associative_array)`. Questo aggiungerà anche il form con i campi da compilare lato backend.
+Per aggiungere un metabox, si usa il metodo `add($metaBoxName, $fields)`. Questo aggiungerà anche il form con i campi da compilare lato backend.
 
-#### Il metodo `add($string, $associative_array)` accetta 2 parametri.
-* **$string**: Obbligatorio. E' l'etichetta che apparirà lato backend nella maschera del Metabox
-* **$associative_array**: Obbligatorio. Contiene una lista di opzioni e relativi parametri che occorrono per creare i postmeta
+#### Il metodo `add($metaBoxName, $fields)` accetta 2 parametri.
+* **$metaBoxName**: Obbligatorio. String. E' l'etichetta che apparirà lato backend nella maschera del Metabox
+* **$fields**: Obbligatorio. Array. Contiene una lista di opzioni e relativi parametri che occorrono per creare i postmeta
 
-> :bulb: _E' possibile richiamare questo metodo più volte. Ad ogni richiamo verrà creato un metabox con tutti i campi del form._
+> :bulb: _E' possibile richiamare questo metodo più volte. Ad ogni chiamata verrà creato un metabox con tutti i campi del form._
 
 ```
 $mbh->add('Generali', array(
@@ -253,7 +254,7 @@ $mbh->add('Altre info', array(
 
 ## Ottenere tutti i postmeta
 
-Ritorna un array associativo con tutti i postmeta e i loro valori salvati precedentemente. Il metodo da utilizzare è `returnAllMeta($includeAllPosts = false)`.
+Se si vogliono ottenere tutti i postmeta salvati, si può utilizzare il metodo `returnAllMeta($includeAllPosts = false)`.
 
 Se il tipo del post corrente è uguale al _Custom Post Type_ impostato con il metodo `setPostType()`, verrà mostrato il seguente tipo di array:
 
