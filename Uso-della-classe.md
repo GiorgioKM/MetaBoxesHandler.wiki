@@ -74,13 +74,13 @@ $mbh->setFeatureSupport(
 
 ## Aggiungere un Metabox
 
-Per aggiungere un metabox, occorre usare il metodo "add($string, $associative_array)".
+Per aggiungere un metabox, occorre usare il metodo "add($string, $associative_array)". Questo aggiungerà anche il form con i campi da compilare lato backend.
 
 #### Il metodo 'add($string, $associative_array)' accetta 2 parametri.
 * **$string**: Obbligatorio. E' l'etichetta che apparirà lato backend nella maschera del Metabox
 * **$associative_array**: Obbligatorio. Contiene una lista di opzioni e relativi parametri che occorrono per creare i postmeta
 
-:bulb: _E' possibile richiamarlo più volte. Ad ogni richiamo verrà creato un metabox con tutti i campi del form._
+:bulb: _E' possibile richiamare questo metodo più volte. Ad ogni richiamo verrà creato un metabox con tutti i campi del form._
 
 ```
 $mbh->add('Generali', array(
