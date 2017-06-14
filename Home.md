@@ -1,4 +1,4 @@
-## Benvenuto su **MetaBoxesHandler** wiki!
+### Benvenuto su **MetaBoxesHandler** wiki!
 
 È un utility per Wordpress per la gestione automatizzata di metabox da utilizzare con un custom post type, sia lato backend che frontend.
 
