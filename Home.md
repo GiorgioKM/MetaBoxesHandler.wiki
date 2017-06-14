@@ -9,6 +9,7 @@ Attualmente supporta le seguenti tipologie di campi:
 * upload di immagini utilizzando le funzioni native di wordpress
 * select e select optiongroup
 * campi con html personalizzato
+* lista di checkbox
 
 &nbsp;
 [Uso della classe](https://github.com/GiorgioKM/MetaBoxesHandler/wiki/Uso-della-classe)
