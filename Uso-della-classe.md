@@ -177,7 +177,7 @@ $mbh->add('Generali', array(
 ));
 
 // Questo creerà un altro Metabox sotto quello istanziato di sopra.
-$mbh->addMetaBox('Altre info', array(
+$mbh->add('Altre info', array(
 	// Alcuni esempi:
 	array(
 		'name' => 'note',
