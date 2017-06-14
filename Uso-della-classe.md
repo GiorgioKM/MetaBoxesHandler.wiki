@@ -251,7 +251,7 @@ $mbh->add('Altre info', array(
 
 Ritorna un array associativo con tutti i postmeta e i loro valori salvati precedentemente. Il metodo da utilizzare è 'returnAllMeta($includeAllPosts = false)'.
 
-Se viene richiamato all'interno di un Post singolo ([Wordpress Codex: single post](https://developer.wordpress.org/reference/functions/is_single/)), verrà mostrato il seguente tipo di array:
+Se il tipo del post corrente è uguale al _Custom Post Type_ impostato con il metodo 'setPostType()', verrà mostrato il seguente tipo di array:
 
 ```
 Array
