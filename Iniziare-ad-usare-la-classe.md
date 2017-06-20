@@ -108,7 +108,7 @@ $mbh->add('Generali', array(
 		// Obbligatorio. Nome dell'etichetta del campo
 		'label' => string,
 		
-		// Obbligatorio (solo backend). Il tipo di campo da rendirizzare. Un valore tra (input|textarea|media-upload|wp-upload-image|select|custom-html|checkbox)
+		// Obbligatorio (solo backend). Il tipo di campo da rendirizzare. Un valore tra (input|textarea|media-upload|wp-upload-image|select|custom-html|checkbox|radio)
 		'type' => string,
 		
 		// Facoltativo (solo backend). Una serie di attributi HTML da aggiungere al campo ("chiave => valore")
@@ -134,6 +134,9 @@ $mbh->add('Generali', array(
 		
 		// Obbligatorio se il tipo di campo è checkbox. Vedere di seguito per esempio.
 		'list-checkbox' => array,
+		
+		// Obbligatorio se il tipo di campo è radio. Vedere di seguito per esempio.
+		'list-radio' => array,
 	),
 
 	// Alcuni esempi:
@@ -244,6 +247,17 @@ $mbh->add('Generali', array(
 		'list-checkbox' => array(
 			'set_in_home_yes' => array('Yes' => '1'), // Il valore di 'list-checkbox' è formato da un array chiave => valore. Il primo è l'etichetta e il secondo è il valore da salvare.
 			'set_in_home_no' => array('No' => '0'),
+		),
+	),
+	
+	// Dalla v0.20 è possibile inserire una lista di campi radio.
+	array(
+		'name' => 'sex',
+		'label' => 'Sesso',
+		'type' => 'radio',
+		'list-radio' => array(
+			array('Maschio' => 'm'), // Il valore di 'list-radio' è formato da un array chiave => valore. Il primo è l'etichetta e il secondo è il valore da salvare.
+			array('Femmina' => 'f'),
 		),
 	),
 ));
