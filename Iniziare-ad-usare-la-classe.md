@@ -137,6 +137,9 @@ $mbh->add('Generali', array(
 		
 		// Obbligatorio se il tipo di campo è radio. Vedere di seguito per esempio.
 		'list-radio' => array,
+		
+		// Facoltativo (default: false). Vedere di seguito per esempio.
+		'required' => bool|closure,
 	),
 
 	// Alcuni esempi:
@@ -259,6 +262,19 @@ $mbh->add('Generali', array(
 			array('Maschio' => 'm'), // Il valore di 'list-radio' è formato da un array chiave => valore. Il primo è l'etichetta e il secondo è il valore da salvare.
 			array('Femmina' => 'f'),
 		),
+	),
+	
+	// Data v0.21 è possibile chiamare una funzione anonima nel parametro 'required'.
+	// E' possibile così personalizzare a piacimento il messaggio di errore.
+	// '%s': ritorna l'etichetta del campo
+	array(
+		'name' => 'eta',
+		'label' => 'Età',
+		'type' => 'input',
+		'required' => function($postField) { // $postField: è il nome che ritorna dal metodo HTTP POST
+			if (!is_numeric($postField))
+				return 'Il campo <strong>%s</strong> deve essere un valore numerico!';
+		},
 	),
 ));
 
